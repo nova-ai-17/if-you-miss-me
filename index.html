@@ -1,357 +1,739 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090c">
-  <meta name="description" content="A private space to talk with an AI built from ISA's personality and memories.">
-  <title>if you miss me</title>
-  <style>
-* { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>if you miss me</title>
+
+<style>
 :root {
-  color-scheme: dark;
-  --bg: #08090c;
-  --panel: #101217;
-  --panel-2: #151922;
-  --line: #242a35;
-  --text: #f2f4f8;
-  --muted: #8992a3;
-  --blue: #2878f0;
-  --blue-soft: #16365f;
-  --yellow: #f4d35e;
+  --bg: #101116;
+  --panel: #191b24;
+  --panel2: #20232e;
+  --text: #f0f0f3;
+  --muted: #999eae;
+  --blue: #526caa;
+  --yellow: #e5c65a;
+  --border: #303340;
 }
-html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+
+* { box-sizing: border-box; }
+
 body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
   min-height: 100dvh;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  display: flex; justify-content: center;
 }
-button, textarea { font: inherit; }
-.app {
-  width: 100%; max-width: 760px; min-height: 100dvh;
-  display: flex; flex-direction: column;
-  padding: max(14px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
-}
-.topbar { display: flex; align-items: center; gap: 12px; padding: 8px 2px 18px; border-bottom: 1px solid var(--line); }
-.brand-mark {
-  width: 42px; height: 42px; border: 1px solid #665b2c; border-radius: 14px;
-  display: grid; place-items: center; color: var(--yellow); font-size: 23px; font-weight: 750;
-  background: #17160f;
-}
-.brand-copy { min-width: 0; flex: 1; }
-.brand-copy h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: .1px; }
-.brand-copy p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-.icon-button {
-  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
-  width: 38px; height: 38px; border-radius: 12px; font-size: 21px; cursor: pointer;
-}
-.identity { display: flex; align-items: center; gap: 11px; padding: 18px 2px 14px; }
-.avatar {
-  width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center;
-  background: #20242d; border: 1px solid #343b48; color: var(--yellow);
-  font-size: 11px; font-weight: 750; letter-spacing: .6px;
-}
-.identity-name { font-size: 14px; font-weight: 650; }
-.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); margin-left: 4px; vertical-align: 1px; }
-.identity-note { color: var(--muted); font-size: 11px; margin-top: 4px; }
-.chat {
-  flex: 1; display: flex; flex-direction: column; align-items: stretch;
-  gap: 13px; padding: 16px 0 20px; overflow-y: auto;
-}
-.date-label { text-align: center; color: #657083; font-size: 10px; letter-spacing: 1.7px; margin: 4px 0 10px; }
-.message { max-width: min(82%, 510px); padding: 11px 13px 9px; border-radius: 16px; }
-.message p { margin: 5px 0 7px; font-size: 14px; line-height: 1.48; overflow-wrap: anywhere; white-space: pre-wrap; }
-.message-label { font-size: 10px; font-weight: 700; letter-spacing: .45px; opacity: .72; }
-.message time { display: block; font-size: 9px; opacity: .55; text-align: right; }
-.ai-message { align-self: flex-start; background: #151922; border: 1px solid #242b38; border-bottom-left-radius: 5px; }
-.user-message { align-self: flex-end; background: var(--blue); color: white; border-bottom-right-radius: 5px; }
-.system-note {
-  align-self: center; max-width: 92%; padding: 10px 12px; border: 1px solid #494126;
-  border-radius: 12px; color: #c8bd91; background: #17150f; font-size: 11px; line-height: 1.45;
-  text-align: center; margin-top: auto;
-}
-.composer {
-  display: flex; align-items: flex-end; gap: 9px; padding: 10px;
-  border: 1px solid var(--line); border-radius: 18px; background: var(--panel);
-}
-.composer textarea {
-  flex: 1; min-width: 0; max-height: 130px; resize: none; outline: none; border: 0;
-  background: transparent; color: var(--text); padding: 9px 4px; font-size: 16px;
-  line-height: 1.4;
-}
-.composer textarea::placeholder { color: #687184; }
-.send-button {
-  flex: 0 0 39px; width: 39px; height: 39px; border: 0; border-radius: 13px;
-  background: var(--yellow); color: #17150b; font-size: 23px; font-weight: 700; cursor: pointer;
-}
-.send-button:active, .icon-button:active { transform: scale(.96); }
-.footer-note { text-align: center; color: #596273; font-size: 9px; letter-spacing: 1.15px; padding: 11px 0 2px; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-@media (min-width: 600px) { .app { padding-left: 24px; padding-right: 24px; } .chat { padding-top: 24px; } }
 
-
-/* Authentication and connection states */
-.auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 0; }
-.auth-card { width: 100%; max-width: 430px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
-.auth-card h2 { margin: 0 0 8px; font-size: 19px; }
-.auth-card .auth-copy { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-.auth-field { display: block; margin: 13px 0; }
-.auth-field span { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; }
-.auth-field input { width: 100%; min-width: 0; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #0b0e13; color: var(--text); font: inherit; font-size: 16px; }
-.auth-field input:focus { border-color: var(--blue); }
-.auth-actions { display: flex; gap: 9px; margin-top: 18px; }
-.auth-primary, .auth-secondary { min-height: 43px; padding: 0 15px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 650; }
-.auth-primary { flex: 1; border: 0; background: var(--yellow); color: #17150b; }
-.auth-secondary { border: 1px solid var(--line); background: transparent; color: var(--text); }
-.auth-error { min-height: 18px; margin-top: 12px; color: #ff8585; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
-.auth-switch { margin-top: 16px; color: var(--muted); text-align: center; font-size: 12px; }
-.auth-switch button { border: 0; padding: 3px; background: transparent; color: #8db8ff; font: inherit; cursor: pointer; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
 .hidden { display: none !important; }
-.topbar-spacer { flex: 1; }
-.chat-lock-note { align-self: center; max-width: 92%; padding: 10px 12px; border: 1px solid #494126; border-radius: 12px; color: #c8bd91; background: #17150f; font-size: 11px; line-height: 1.45; text-align: center; }
-#logoutButton { width: auto; padding: 0 12px; font-size: 12px; }
 
-  </style>
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* AUTHENTICATION */
+
+#auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.logo {
+  color: var(--yellow);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 0 0 8px;
+  font-weight: 650;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.field { margin-bottom: 15px; }
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+}
+
+.primary {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  background: var(--yellow);
+  color: #171717;
+  font-weight: 650;
+  margin-top: 8px;
+}
+
+.secondary {
+  width: 100%;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.error {
+  color: #ff9292;
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+/* APPLICATION */
+
+#app {
+  display: flex;
+  min-height: 100dvh;
+}
+
+#sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.brand {
+  color: var(--yellow);
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin: 8px 0 25px;
+}
+
+.side-button {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.side-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 24px 0 10px;
+}
+
+#chat-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.chat-entry {
+  padding: 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.chat-entry.active, .chat-entry:hover {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+#main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+#topbar {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 15px;
+}
+
+#topbar strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.icon-button {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: 21px;
+  padding: 6px;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.welcome {
+  margin: auto;
+  text-align: center;
+  max-width: 340px;
+  padding: 20px;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.message {
+  max-width: min(720px, 85%);
+  padding: 13px 16px;
+  border-radius: 15px;
+  line-height: 1.6;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #344c7d;
+  border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+#composer {
+  padding: 15px 18px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.composer-inner {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 9px;
+  border-radius: 15px;
+}
+
+#message-input {
+  flex: 1;
+  resize: none;
+  max-height: 150px;
+  min-height: 38px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  padding: 9px;
+}
+
+#send-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--yellow);
+  color: #171717;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+#send-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#mobile-overlay { display: none; }
+
+@media(max-width: 650px) {
+  #sidebar {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+    width: 280px;
+  }
+
+  #sidebar.open { transform: translateX(0); }
+
+  #mobile-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 4;
+  }
+
+  #main { width: 100%; }
+  #messages { padding: 18px 12px; }
+  #composer { padding: 10px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand-mark" aria-hidden="true">i.</div>
-      <div class="brand-copy">
-        <h1>if you miss me</h1>
-        <p>a little space, whenever you need it</p>
+
+<section id="auth">
+  <div class="auth-card">
+    <div class="logo">if you miss me</div>
+
+    <div id="auth-start">
+      <h1>Welcome.</h1>
+      <p class="subtitle">A familiar place to talk.</p>
+      <button class="primary" id="show-login">Log in</button>
+      <button class="secondary" id="show-register">Create account</button>
+    </div>
+
+    <div id="login-panel" class="hidden">
+      <h1>Welcome back.</h1>
+      <p class="subtitle">Enter your login details.</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input id="login-username" autocomplete="username">
       </div>
-      <span class="topbar-spacer"></span>
-      <button class="icon-button hidden" id="logoutButton" type="button">Log out</button>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="login-password" type="password"
+          autocomplete="current-password">
+      </div>
+
+      <button class="primary" id="login-submit">Log in</button>
+      <button class="secondary back-home">Back</button>
+    </div>
+
+    <div id="register-panel" class="hidden">
+      <h1>Create your account.</h1>
+      <p class="subtitle">Choose your login details.</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input id="register-username" autocomplete="username"
+          maxlength="24">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="register-password" type="password"
+          autocomplete="new-password">
+      </div>
+
+      <button class="primary" id="register-submit">Create account</button>
+      <button class="secondary back-home">Back</button>
+    </div>
+
+    <div class="error" id="auth-error" role="alert"></div>
+    <div class="small-note">Private space · if you miss me</div>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand">if you miss me</div>
+
+    <button class="side-button" id="new-chat">＋ New conversation</button>
+
+    <div class="side-label">YOUR CONVERSATIONS</div>
+    <div id="chat-list"></div>
+
+    <button class="side-button" id="settings-button">⚙ Settings</button>
+    <button class="side-button" id="logout-button">↪ Log out</button>
+  </aside>
+
+  <div id="mobile-overlay"></div>
+
+  <main id="main">
+    <header id="topbar">
+      <button class="icon-button" id="menu-button"
+        aria-label="Open menu">☰</button>
+      <strong id="chat-title">New conversation</strong>
     </header>
 
-    <section id="authView" class="auth-wrap">
-      <div class="auth-card">
-        <h2 id="authTitle">Welcome back</h2>
-        <p class="auth-copy" id="authDescription">Sign in to enter your private space.</p>
-
-        <form id="authForm">
-          <label class="auth-field">
-            <span>Username</span>
-            <input id="usernameInput" name="username" type="text" minlength="3" maxlength="32"
-              autocomplete="username" autocapitalize="none" spellcheck="false" required>
-          </label>
-          <label class="auth-field">
-            <span>Password</span>
-            <input id="passwordInput" name="password" type="password" minlength="10" maxlength="128"
-              autocomplete="current-password" required>
-          </label>
-          <label class="auth-field hidden" id="setupKeyField">
-            <span>Private setup key</span>
-            <input id="setupKeyInput" name="setupKey" type="password" autocomplete="off">
-          </label>
-          <div class="auth-actions">
-            <button class="auth-primary" id="authSubmit" type="submit">Sign in</button>
-            <button class="auth-secondary hidden" id="backToLogin" type="button">Back</button>
-          </div>
-          <div class="auth-error" id="authError" role="alert" aria-live="polite"></div>
-        </form>
-        <div class="auth-switch" id="authSwitch">
-          First time here? <button id="showSetup" type="button">Create the private account</button>
-        </div>
+    <div id="messages">
+      <div class="welcome" id="welcome">
+        <h2>It's good to have you here.</h2>
+        <p>Some conversations don't need a reason to begin.</p>
       </div>
-    </section>
+    </div>
 
-    <section id="chatView" class="hidden">
-      <section class="identity" aria-label="Conversation identity">
-        <div class="avatar">ISA</div>
-        <div>
-          <div class="identity-name">ISA <span class="status-dot"></span></div>
-          <div class="identity-note">AI version · not the real person</div>
-        </div>
-      </section>
-
-      <section class="chat" id="chat" aria-live="polite" aria-label="Chat messages">
-        <div class="date-label">YOUR SPACE</div>
-        <article class="message ai-message">
-          <div class="message-label">ISA · AI</div>
-          <p>hey. this is a place to talk whenever you want.</p>
-          <time>now</time>
-        </article>
-        <div class="chat-lock-note">
-          Your private account is connected. The AI conversation service and saved memory are the next development phase.
-        </div>
-      </section>
-
-      <form class="composer" id="composer">
-        <label class="sr-only" for="messageInput">Write a message</label>
-        <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Chat service coming next..." autocomplete="off" disabled></textarea>
-        <button class="send-button" type="submit" aria-label="Send message" disabled>↑</button>
-      </form>
-    </section>
-    <footer class="footer-note" id="footerNote">PRIVATE ACCESS · AUTHENTICATION ENABLED</footer>
+    <div id="composer">
+      <div class="composer-inner">
+        <textarea id="message-input" rows="1"
+          placeholder="Write a message..."
+          aria-label="Write a message"></textarea>
+        <button id="send-button" aria-label="Send message">↑</button>
+      </div>
+    </div>
   </main>
+</section>
 
-  <script>
-(() => {
-  "use strict";
+<script>
+const API = "https://ifyoumissme.nova-ai-17000.workers.dev";
 
-  const API_BASE = "https://ifyoumissme.nova-ai-17000.workers.dev";
-  const TOKEN_KEY = "if-you-miss-me-session";
-  const USER_KEY = "if-you-miss-me-user";
+const $ = id => document.getElementById(id);
 
-  const authView = document.getElementById("authView");
-  const chatView = document.getElementById("chatView");
-  const authForm = document.getElementById("authForm");
-  const authTitle = document.getElementById("authTitle");
-  const authDescription = document.getElementById("authDescription");
-  const authError = document.getElementById("authError");
-  const authSubmit = document.getElementById("authSubmit");
-  const authSwitch = document.getElementById("authSwitch");
-  const setupKeyField = document.getElementById("setupKeyField");
-  const setupKeyInput = document.getElementById("setupKeyInput");
-  const passwordInput = document.getElementById("passwordInput");
-  const backToLogin = document.getElementById("backToLogin");
-  const logoutButton = document.getElementById("logoutButton");
-  const footerNote = document.getElementById("footerNote");
-  const composer = document.getElementById("composer");
-  const messageInput = document.getElementById("messageInput");
+let token = sessionStorage.getItem("ifym_session");
+let currentChat = null;
 
-  let mode = "login";
+function showAuthPanel(id) {
+  document.querySelectorAll(".auth-card > div[id]:not(#auth-error)")
+    .forEach(el => el.classList.add("hidden"));
 
-  function getToken() {
-    try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
+  $(id).classList.remove("hidden");
+  $("auth-error").textContent = "";
+}
+
+function showError(message) {
+  $("auth-error").textContent = message;
+}
+
+async function api(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(token ? { "Authorization": "Bearer " + token } : {}),
+    ...(options.headers || {})
+  };
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong. Please try again.");
   }
 
-  function setSession(data) {
-    localStorage.setItem(TOKEN_KEY, data.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(data.user));
-  }
+  return data;
+}
 
-  function clearSession() {
-    try {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-    } catch {}
-  }
+function saveSession(data) {
+  token = data.token;
+  sessionStorage.setItem("ifym_session", token);
+  showApp();
+}
 
-  async function api(path, options = {}) {
-    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-    const token = getToken();
-    if (token && options.auth !== false) headers.Authorization = `Bearer ${token}`;
+function showApp() {
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("auth-error").textContent = "";
+  loadChats();
+}
 
-    let response;
-    try {
-      response = await fetch(`${API_BASE}${path}`, {
-        method: options.method || "GET",
-        headers,
-        body: options.body ? JSON.stringify(options.body) : undefined,
-        mode: "cors",
-        credentials: "omit",
-        cache: "no-store"
-      });
-    } catch {
-      throw new Error("Could not reach the server. Check your connection and the Worker CORS settings.");
+function showAuth() {
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  showAuthPanel("auth-start");
+}
+
+$("show-login").onclick = () => showAuthPanel("login-panel");
+$("show-register").onclick = () => showAuthPanel("register-panel");
+
+document.querySelectorAll(".back-home").forEach(button => {
+  button.onclick = () => showAuthPanel("auth-start");
+});
+
+$("login-submit").onclick = async () => {
+  try {
+    showError("");
+
+    const username = $("login-username").value.trim();
+    const password = $("login-password").value;
+
+    if (!username || !password) {
+      throw new Error("Enter your username and password.");
     }
 
-    let data = {};
-    try { data = await response.json(); } catch {}
-    if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
-    return data;
+    const data = await api("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ username, password })
+    });
+
+    saveSession(data);
+  } catch (error) {
+    showError(error.message);
+  }
+};
+
+$("register-submit").onclick = async () => {
+  try {
+    showError("");
+
+    const username = $("register-username").value.trim();
+    const password = $("register-password").value;
+
+    if (!username || !password) {
+      throw new Error("Enter a username and password.");
+    }
+
+    if (password.length < 8) {
+      throw new Error("Your password must be at least 8 characters.");
+    }
+
+    const data = await api("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ username, password })
+    });
+
+    saveSession(data);
+  } catch (error) {
+    showError(error.message);
+  }
+};
+
+$("logout-button").onclick = async () => {
+  try {
+    await api("/api/auth/logout", { method: "POST" });
+  } catch (error) {
+    console.error("Logout request failed:", error);
   }
 
-  function showAuth() {
-    authView.classList.remove("hidden");
-    chatView.classList.add("hidden");
-    logoutButton.classList.add("hidden");
-    footerNote.textContent = "PRIVATE ACCESS · AUTHENTICATION ENABLED";
+  token = null;
+  currentChat = null;
+  sessionStorage.removeItem("ifym_session");
+  showAuth();
+};
+
+function addMessage(role, content) {
+  const welcome = $("welcome");
+  if (welcome) welcome.remove();
+
+  const message = document.createElement("div");
+  message.className = "message " + role;
+  message.textContent = content;
+
+  $("messages").appendChild(message);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
+
+function showWelcome() {
+  clearMessages();
+
+  const welcome = document.createElement("div");
+  welcome.className = "welcome";
+  welcome.id = "welcome";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "It's good to have you here.";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = "Some conversations don't need a reason to begin.";
+
+  welcome.append(heading, paragraph);
+  $("messages").appendChild(welcome);
+}
+
+function clearMessages() {
+  $("messages").replaceChildren();
+}
+
+async function loadChats() {
+  try {
+    const data = await api("/api/chats");
+    $("chat-list").replaceChildren();
+
+    (data.chats || []).forEach(chat => {
+      const item = document.createElement("div");
+      item.className = "chat-entry";
+      item.textContent = chat.title;
+      item.onclick = () => loadChat(chat.id);
+
+      $("chat-list").appendChild(item);
+    });
+  } catch (error) {
+    console.error("Could not load conversations:", error);
   }
+}
 
-  function showChat(user) {
-    authView.classList.add("hidden");
-    chatView.classList.remove("hidden");
-    logoutButton.classList.remove("hidden");
-    footerNote.textContent = `SIGNED IN · ${user.username}`;
+async function loadChat(id) {
+  try {
+    const data = await api("/api/chats/" + encodeURIComponent(id));
+
+    currentChat = id;
+    clearMessages();
+
+    $("chat-title").textContent =
+      data.chat?.title || "Conversation";
+
+    (data.messages || []).forEach(message => {
+      addMessage(
+        message.role === "user" ? "user" : "assistant",
+        message.content
+      );
+    });
+
+    closeSidebar();
+  } catch (error) {
+    alert(error.message);
   }
+}
 
-  function setMode(nextMode) {
-    mode = nextMode;
-    authError.textContent = "";
-    authForm.reset();
+$("new-chat").onclick = () => {
+  currentChat = null;
+  $("chat-title").textContent = "New conversation";
+  showWelcome();
+  closeSidebar();
+};
 
-    const setup = mode === "setup";
-    authTitle.textContent = setup ? "Create your private account" : "Welcome back";
-    authDescription.textContent = setup
-      ? "This one-time setup creates the only account for this private space."
-      : "Sign in to enter your private space.";
-    authSubmit.textContent = setup ? "Create account" : "Sign in";
-    setupKeyField.classList.toggle("hidden", !setup);
-    setupKeyInput.required = setup;
-    backToLogin.classList.toggle("hidden", !setup);
-    authSwitch.classList.toggle("hidden", setup);
-    passwordInput.autocomplete = setup ? "new-password" : "current-password";
+async function sendMessage() {
+  const input = $("message-input");
+  const content = input.value.trim();
+
+  if (!content || $("send-button").disabled) return;
+
+  input.value = "";
+  input.style.height = "38px";
+
+  addMessage("user", content);
+  $("send-button").disabled = true;
+
+  try {
+    const data = await api("/api/chats/message", {
+      method: "POST",
+      body: JSON.stringify({
+        chatId: currentChat,
+        content
+      })
+    });
+
+    currentChat = data.chatId;
+
+    if ($("chat-title").textContent === "New conversation") {
+      $("chat-title").textContent = content.slice(0, 45);
+    }
+
+    addMessage("assistant", data.reply);
+    await loadChats();
+  } catch (error) {
+    addMessage("assistant", "I couldn't send that message. Please try again.");
+    console.error(error);
+  } finally {
+    $("send-button").disabled = false;
   }
+}
 
-  document.getElementById("showSetup").addEventListener("click", () => setMode("setup"));
-  backToLogin.addEventListener("click", () => setMode("login"));
+$("send-button").onclick = sendMessage;
 
-  authForm.addEventListener("submit", async (event) => {
+$("message-input").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
-    authError.textContent = "";
-    authSubmit.disabled = true;
-    authSubmit.textContent = mode === "setup" ? "Creating..." : "Signing in...";
-
-    const username = document.getElementById("usernameInput").value.trim();
-    const password = passwordInput.value;
-
-    try {
-      const data = mode === "setup"
-        ? await api("/api/setup", {
-            method: "POST",
-            auth: false,
-            body: { username, password, setupKey: setupKeyInput.value }
-          })
-        : await api("/api/login", {
-            method: "POST",
-            auth: false,
-            body: { username, password }
-          });
-
-      if (!data.token || !data.user) throw new Error("The server returned an incomplete session.");
-      setSession(data);
-      showChat(data.user);
-    } catch (error) {
-      authError.textContent = error.message || "Something went wrong.";
-    } finally {
-      authSubmit.disabled = false;
-      authSubmit.textContent = mode === "setup" ? "Create account" : "Sign in";
-    }
-  });
-
-  logoutButton.addEventListener("click", async () => {
-    if (!confirm("Log out of this private space?")) return;
-    try { await api("/api/logout", { method: "POST" }); } catch {}
-    clearSession();
-    setMode("login");
-    showAuth();
-  });
-
-  composer.addEventListener("submit", (event) => event.preventDefault());
-
-  async function restoreSession() {
-    const token = getToken();
-    if (!token) {
-      showAuth();
-      return;
-    }
-    try {
-      const data = await api("/api/me");
-      showChat(data.user);
-    } catch {
-      clearSession();
-      showAuth();
-      authError.textContent = "Your session expired. Please sign in again.";
-    }
+    sendMessage();
   }
+});
 
-  setMode("login");
-  restoreSession();
-})();
-  </script>
+$("message-input").addEventListener("input", event => {
+  event.target.style.height = "38px";
+  event.target.style.height =
+    Math.min(event.target.scrollHeight, 150) + "px";
+});
+
+function closeSidebar() {
+  $("sidebar").classList.remove("open");
+  $("mobile-overlay").classList.remove("show");
+}
+
+$("menu-button").onclick = () => {
+  $("sidebar").classList.add("open");
+  $("mobile-overlay").classList.add("show");
+};
+
+$("mobile-overlay").onclick = closeSidebar;
+
+$("settings-button").onclick = () => {
+  alert("Settings will be implemented in a later update.");
+};
+
+if (token) {
+  api("/api/me")
+    .then(() => showApp())
+    .catch(() => {
+      token = null;
+      sessionStorage.removeItem("ifym_session");
+      showAuth();
+    });
+} else {
+  showAuth();
+}
+</script>
+
 </body>
 </html>
