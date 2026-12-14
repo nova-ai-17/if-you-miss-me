@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,818 +5,408 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101116">
 <title>if you miss me</title>
-
 <style>
-:root {
-  --bg: #101116;
-  --panel: #191b24;
-  --panel2: #20232e;
-  --text: #f0f0f3;
-  --muted: #999eae;
-  --blue: #526caa;
-  --yellow: #e5c65a;
-  --border: #303340;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-  min-height: 100dvh;
-}
-
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-.hidden { display: none !important; }
-
-button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--yellow);
-  outline-offset: 2px;
-}
-
-/* AUTHENTICATION */
-
-#auth {
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 390px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 28px;
-}
-
-.logo {
-  color: var(--yellow);
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-transform: lowercase;
-  margin-bottom: 30px;
-}
-
-h1 {
-  font-size: 27px;
-  margin: 0 0 8px;
-  font-weight: 650;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 26px;
-}
-
-.field { margin-bottom: 15px; }
-
-.field label {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.field input {
-  width: 100%;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px;
-}
-
-.primary {
-  width: 100%;
-  border: 0;
-  border-radius: 10px;
-  padding: 13px;
-  background: var(--yellow);
-  color: #171717;
-  font-weight: 650;
-  margin-top: 8px;
-}
-
-.secondary {
-  width: 100%;
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 12px;
-  border-radius: 10px;
-  margin-top: 10px;
-}
-
-.error {
-  color: #ff9292;
-  font-size: 13px;
-  margin-top: 12px;
-  min-height: 18px;
-}
-
-.small-note {
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  margin-top: 22px;
-}
-
-/* APPLICATION */
-
-#app {
-  display: flex;
-  min-height: 100dvh;
-}
-
-#sidebar {
-  width: 270px;
-  flex-shrink: 0;
-  background: var(--panel);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-}
-
-.brand {
-  color: var(--yellow);
-  font-size: 15px;
-  letter-spacing: 2px;
-  margin: 8px 0 25px;
-}
-
-.side-button {
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  text-align: left;
-  margin-bottom: 10px;
-}
-
-.side-label {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 24px 0 10px;
-}
-
-#chat-list {
-  overflow-y: auto;
-  flex: 1;
-}
-
-.chat-entry {
-  padding: 12px;
-  border-radius: 9px;
-  color: var(--muted);
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  margin-bottom: 4px;
-}
-
-.chat-entry.active, .chat-entry:hover {
-  background: var(--panel2);
-  color: var(--text);
-}
-
-#main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-}
-
-#topbar {
-  height: 62px;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  border-bottom: 1px solid var(--border);
-  gap: 15px;
-}
-
-#topbar strong {
-  font-size: 14px;
-  font-weight: 550;
-}
-
-.icon-button {
-  background: transparent;
-  border: 0;
-  color: var(--text);
-  font-size: 21px;
-  padding: 6px;
-}
-
-#messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 25px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-}
-
-.welcome {
-  margin: auto;
-  text-align: center;
-  max-width: 340px;
-  padding: 20px;
-}
-
-.welcome h2 {
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.message {
-  max-width: min(720px, 85%);
-  padding: 13px 16px;
-  border-radius: 15px;
-  line-height: 1.6;
-  font-size: 14px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.message.user {
-  align-self: flex-end;
-  background: #344c7d;
-  border-bottom-right-radius: 4px;
-}
-
-.message.assistant {
-  align-self: flex-start;
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
-}
-
-/* AI TYPING ANIMATION */
-
-.typing-indicator {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 65px;
-  min-height: 43px;
-}
-
-.typing-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--yellow);
-  animation: typingBounce 1.1s infinite ease-in-out;
-}
-
-.typing-dot:nth-child(2) {
-  animation-delay: .15s;
-}
-
-.typing-dot:nth-child(3) {
-  animation-delay: .3s;
-}
-
-@keyframes typingBounce {
-  0%, 60%, 100% {
-    transform: translateY(0);
-    opacity: .45;
-  }
-
-  30% {
-    transform: translateY(-6px);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .typing-dot {
-    animation: none;
-    opacity: 1;
-  }
-}
-
-#composer {
-  padding: 15px 18px 20px;
-  border-top: 1px solid var(--border);
-}
-
-.composer-inner {
-  max-width: 850px;
-  margin: auto;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 9px;
-  border-radius: 15px;
-}
-
-#message-input {
-  flex: 1;
-  resize: none;
-  max-height: 150px;
-  min-height: 38px;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: var(--text);
-  padding: 9px;
-}
-
-#send-button {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--yellow);
-  color: #171717;
-  font-size: 19px;
-  flex-shrink: 0;
-}
-
-#send-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-#mobile-overlay { display: none; }
-
-@media(max-width: 650px) {
-  #sidebar {
-    position: fixed;
-    z-index: 5;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    transform: translateX(-100%);
-    transition: transform .2s ease;
-    width: 280px;
-  }
-
-  #sidebar.open { transform: translateX(0); }
-
-  #mobile-overlay.show {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: #0009;
-    z-index: 4;
-  }
-
-  #main { width: 100%; }
-  #messages { padding: 18px 12px; }
-  #composer { padding: 10px; }
-}
+:root{--bg:#101116;--panel:#191b24;--panel2:#20232e;--text:#f0f0f3;--muted:#999eae;--blue:#526caa;--yellow:#e5c65a;--border:#303340}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100dvh}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+#auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}.auth-card{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:28px}.logo{color:var(--yellow);font-size:13px;letter-spacing:3px;text-transform:lowercase;margin-bottom:30px}h1{font-size:27px;margin:0 0 8px;font-weight:650}.subtitle{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:26px}.field{margin-bottom:15px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:13px}.primary{width:100%;border:0;border-radius:10px;padding:13px;background:var(--yellow);color:#171717;font-weight:650;margin-top:8px}.secondary{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:12px;border-radius:10px;margin-top:10px}.error{color:#ff9292;font-size:13px;margin-top:12px;min-height:18px}.small-note{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+#app{display:flex;min-height:100dvh}#sidebar{width:270px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px}.brand{color:var(--yellow);font-size:15px;letter-spacing:2px;margin:8px 0 25px}.side-button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:left;margin-bottom:10px}.side-label{color:var(--muted);font-size:12px;margin:24px 0 10px}#chat-list{overflow-y:auto;flex:1}.chat-entry{padding:12px;border-radius:9px;color:var(--muted);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.chat-entry.active,.chat-entry:hover{background:var(--panel2);color:var(--text)}.chat-entry.pinned{color:var(--yellow)}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100dvh}#topbar{height:62px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--border);gap:15px}#topbar strong{font-size:14px;font-weight:550}.icon-button{background:transparent;border:0;color:var(--text);font-size:21px;padding:6px}#messages{flex:1;overflow-y:auto;padding:25px 18px;display:flex;flex-direction:column;gap:17px}.welcome{margin:auto;text-align:center;max-width:340px;padding:20px}.welcome h2{font-size:25px;margin-bottom:10px}.welcome p{color:var(--muted);line-height:1.6;font-size:14px}.message{max-width:min(720px,85%);padding:13px 16px;border-radius:15px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:#344c7d;border-bottom-right-radius:4px}.message.assistant{align-self:flex-start;background:var(--panel2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.typing-indicator{display:flex;align-items:center;gap:6px;min-width:65px;min-height:43px}.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:typingBounce 1.1s infinite ease-in-out}.typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}@media(prefers-reduced-motion:reduce){.typing-dot{animation:none;opacity:1}}
+#composer{padding:15px 18px 20px;border-top:1px solid var(--border)}.composer-inner{max-width:850px;margin:auto;display:flex;align-items:flex-end;gap:10px;background:var(--panel);border:1px solid var(--border);padding:9px;border-radius:15px}#message-input{flex:1;resize:none;max-height:150px;min-height:38px;background:transparent;border:0;outline:none;color:var(--text);padding:9px}#send-button{width:44px;height:42px;border:0;border-radius:12px;background:var(--yellow);color:#171717;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s ease,opacity .15s ease}#send-button:active{transform:scale(.93)}#send-button svg{width:23px;height:23px;display:block}#send-button:disabled{opacity:.45;cursor:not-allowed}
+#mobile-overlay{display:none}
+#chat-menu{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:#0009}#chat-menu.hidden{display:none!important}.chat-menu-card{width:100%;max-width:320px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 15px 45px #0008}.chat-menu-heading{padding:10px 12px 14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere;border-bottom:1px solid var(--border);margin-bottom:6px}.chat-menu-card button{width:100%;padding:13px 12px;text-align:left;color:var(--text);background:transparent;border:0;border-radius:9px;font-size:14px}.chat-menu-card button:active,.chat-menu-card button:hover{background:var(--panel2)}.chat-menu-card .delete-option{color:#ff9292}
+@media(max-width:650px){#sidebar{position:fixed;z-index:5;top:0;bottom:0;left:0;transform:translateX(-100%);transition:transform .2s ease;width:280px}#sidebar.open{transform:translateX(0)}#mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}#main{width:100%}#messages{padding:18px 12px}#composer{padding:10px}}
 </style>
 </head>
-
 <body>
-
 <section id="auth">
-  <div class="auth-card">
-    <div class="logo">if you miss me</div>
-
-    <div id="auth-start">
-      <h1>Welcome.</h1>
-      <p class="subtitle">A familiar place to talk.</p>
-      <button class="primary" id="show-login">Log in</button>
-      <button class="secondary" id="show-register">Create account</button>
-    </div>
-
-    <div id="login-panel" class="hidden">
-      <h1>Welcome back.</h1>
-      <p class="subtitle">Enter your login details.</p>
-
-      <div class="field">
-        <label>Username</label>
-        <input id="login-username" autocomplete="username">
-      </div>
-
-      <div class="field">
-        <label>Password</label>
-        <input id="login-password" type="password"
-          autocomplete="current-password">
-      </div>
-
-      <button class="primary" id="login-submit">Log in</button>
-      <button class="secondary back-home">Back</button>
-    </div>
-
-    <div id="register-panel" class="hidden">
-      <h1>Create your account.</h1>
-      <p class="subtitle">Choose your login details.</p>
-
-      <div class="field">
-        <label>Username</label>
-        <input id="register-username" autocomplete="username"
-          maxlength="24">
-      </div>
-
-      <div class="field">
-        <label>Password</label>
-        <input id="register-password" type="password"
-          autocomplete="new-password">
-      </div>
-
-      <button class="primary" id="register-submit">Create account</button>
-      <button class="secondary back-home">Back</button>
-    </div>
-
-    <div class="error" id="auth-error" role="alert"></div>
-    <div class="small-note">Private space · if you miss me</div>
-  </div>
+<div class="auth-card">
+<div class="logo">if you miss me</div>
+<div id="auth-start"><h1>Welcome.</h1><p class="subtitle">A familiar place to talk.</p><button class="primary" id="show-login">Log in</button><button class="secondary" id="show-register">Create account</button></div>
+<div id="login-panel" class="hidden"><h1>Welcome back.</h1><p class="subtitle">Enter your login details.</p><div class="field"><label>Username</label><input id="login-username" autocomplete="username"></div><div class="field"><label>Password</label><input id="login-password" type="password" autocomplete="current-password"></div><button class="primary" id="login-submit">Log in</button><button class="secondary back-home">Back</button></div>
+<div id="register-panel" class="hidden"><h1>Create your account.</h1><p class="subtitle">Choose your login details.</p><div class="field"><label>Username</label><input id="register-username" autocomplete="username" maxlength="24"></div><div class="field"><label>Password</label><input id="register-password" type="password" autocomplete="new-password"></div>
+<div class="field"><label>What will I turn you into with AI if I make you mad?</label><input id="securityAnswer" type="text" autocomplete="off" placeholder="Your answer..."></div><button class="primary" id="register-submit">Create account</button><button class="secondary back-home">Back</button></div>
+<div class="error" id="auth-error" role="alert"></div><div class="small-note">Private space · if you miss me</div>
+</div>
 </section>
-
 <section id="app" class="hidden">
-  <aside id="sidebar">
-    <div class="brand">if you miss me</div>
-
-    <button class="side-button" id="new-chat">＋ New conversation</button>
-
-    <div class="side-label">YOUR CONVERSATIONS</div>
-    <div id="chat-list"></div>
-
-    <button class="side-button" id="settings-button">⚙ Settings</button>
-    <button class="side-button" id="logout-button">↪ Log out</button>
-  </aside>
-
-  <div id="mobile-overlay"></div>
-
-  <main id="main">
-    <header id="topbar">
-      <button class="icon-button" id="menu-button"
-        aria-label="Open menu">☰</button>
-      <strong id="chat-title">New conversation</strong>
-    </header>
-
-    <div id="messages">
-      <div class="welcome" id="welcome">
-        <h2>It's good to have you here.</h2>
-        <p>Some conversations don't need a reason to begin.</p>
-      </div>
-    </div>
-
-    <div id="composer">
-      <div class="composer-inner">
-        <textarea id="message-input" rows="1"
-          placeholder="Write a message..."
-          aria-label="Write a message"></textarea>
-        <button id="send-button" aria-label="Send message">↑</button>
-      </div>
-    </div>
-  </main>
+<aside id="sidebar">
+<div class="brand">if you miss me</div>
+<button class="side-button" id="new-chat">＋ New conversation</button>
+<div class="side-label">YOUR CONVERSATIONS</div>
+<div id="chat-list"></div>
+<button class="side-button" id="settings-button">⚙ Settings</button>
+<button class="side-button" id="logout-button">↪ Log out</button>
+</aside>
+<div id="mobile-overlay"></div>
+<main id="main">
+<header id="topbar"><button class="icon-button" id="menu-button" aria-label="Open menu">☰</button><strong id="chat-title">New conversation</strong></header>
+<div id="messages"><div class="welcome" id="welcome"><h2>It's good to have you here.</h2><p>Some conversations don't need a reason to begin.</p></div></div>
+<div id="composer"><div class="composer-inner"><textarea id="message-input" rows="1" placeholder="Write a message..." aria-label="Write a message"></textarea><button id="send-button" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>
+</main>
 </section>
-
+<div id="chat-menu" class="hidden">
+<div class="chat-menu-card">
+<div class="chat-menu-heading" id="chat-menu-title">Conversation</div>
+<button id="rename-chat-option">✎ Rename</button>
+<button id="pin-chat-option">📌 Pin</button>
+<button id="delete-chat-option" class="delete-option">Delete conversation</button>
+<button id="cancel-chat-menu">Cancel</button>
+</div>
+</div>
 <script>
-const API = "https://ifyoumissme.nova-ai-17000.workers.dev";
+const API="https://ifyoumissme.nova-ai-17000.workers.dev";
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("ifym_session");
+let currentChat=null;
+let typingIndicator=null;
+let activeUsername="default";
+let chatMenuTarget=null;
+let pressTimer=null;
+let suppressChatClick=false;
 
-const $ = id => document.getElementById(id);
+function pinStorageKey(){return "ifym_pins_"+activeUsername.toLowerCase()}
+function getPinnedChats(){try{return new Set(JSON.parse(localStorage.getItem(pinStorageKey())||"[]"))}catch{return new Set()}}
+function savePinnedChats(pins){localStorage.setItem(pinStorageKey(),JSON.stringify([...pins]))}
 
-let token = sessionStorage.getItem("ifym_session");
-let currentChat = null;
-let typingIndicator = null;
-
-function showAuthPanel(id) {
-  document.querySelectorAll(".auth-card > div[id]:not(#auth-error)")
-    .forEach(el => el.classList.add("hidden"));
-
-  $(id).classList.remove("hidden");
-  $("auth-error").textContent = "";
+function showAuthPanel(id){
+document.querySelectorAll(".auth-card > div[id]:not(#auth-error)").forEach(el=>el.classList.add("hidden"));
+$(id).classList.remove("hidden");
+$("auth-error").textContent="";
 }
 
-function showError(message) {
-  $("auth-error").textContent = message;
+function showError(message){$("auth-error").textContent=message}
+
+async function api(path,options={}){
+const headers={"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{}),...(options.headers||{})};
+const response=await fetch(API+path,{...options,headers});
+const data=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(data.error||"Something went wrong. Please try again.");
+return data;
 }
 
-async function api(path, options = {}) {
-  const headers = {
-    "Content-Type": "application/json",
-    ...(token ? { "Authorization": "Bearer " + token } : {}),
-    ...(options.headers || {})
-  };
-
-  const response = await fetch(API + path, {
-    ...options,
-    headers
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.error || "Something went wrong. Please try again.");
-  }
-
-  return data;
+function saveSession(data,username){
+token=data.token;
+activeUsername=data.username||username||"default";
+sessionStorage.setItem("ifym_session",token);
+showApp();
 }
 
-function saveSession(data) {
-  token = data.token;
-  sessionStorage.setItem("ifym_session", token);
-  showApp();
+function showApp(){
+$("auth").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("auth-error").textContent="";
+loadChats();
 }
 
-function showApp() {
-  $("auth").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("auth-error").textContent = "";
-  loadChats();
+function showAuth(){
+$("app").classList.add("hidden");
+$("auth").classList.remove("hidden");
+showAuthPanel("auth-start");
 }
 
-function showAuth() {
-  $("app").classList.add("hidden");
-  $("auth").classList.remove("hidden");
-  showAuthPanel("auth-start");
-}
+$("show-login").onclick=()=>showAuthPanel("login-panel");
+$("show-register").onclick=()=>showAuthPanel("register-panel");
 
-$("show-login").onclick = () => showAuthPanel("login-panel");
-$("show-register").onclick = () => showAuthPanel("register-panel");
-
-document.querySelectorAll(".back-home").forEach(button => {
-  button.onclick = () => showAuthPanel("auth-start");
+document.querySelectorAll(".back-home").forEach(button=>{
+button.onclick=()=>showAuthPanel("auth-start");
 });
 
-$("login-submit").onclick = async () => {
-  try {
-    showError("");
-
-    const username = $("login-username").value.trim();
-    const password = $("login-password").value;
-
-    if (!username || !password) {
-      throw new Error("Enter your username and password.");
-    }
-
-    const data = await api("/api/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ username, password })
-    });
-
-    saveSession(data);
-  } catch (error) {
-    showError(error.message);
-  }
+$("login-submit").onclick=async()=>{
+try{
+showError("");
+const username=$("login-username").value.trim();
+const password=$("login-password").value;
+if(!username||!password)throw new Error("Enter your username and password.");
+const data=await api("/api/auth/login",{method:"POST",body:JSON.stringify({username,password})});
+saveSession(data,username);
+}catch(error){showError(error.message)}
 };
 
-$("register-submit").onclick = async () => {
-  try {
-    showError("");
-
-    const username = $("register-username").value.trim();
-    const password = $("register-password").value;
-
-    if (!username || !password) {
-      throw new Error("Enter a username and password.");
-    }
-
-    if (password.length < 8) {
-      throw new Error("Your password must be at least 8 characters.");
-    }
-
-    const data = await api("/api/auth/register", {
-      method: "POST",
-      body: JSON.stringify({ username, password })
-    });
-
-    saveSession(data);
-  } catch (error) {
-    showError(error.message);
-  }
+$("register-submit").onclick=async()=>{
+try{
+showError("");
+const username=$("register-username").value.trim();
+const password=$("register-password").value;
+if(!username||!password)throw new Error("Enter a username and password.");
+if(password.length<8)throw new Error("Your password must be at least 8 characters.");
+const data=await api("/api/auth/register",{method:"POST",body:JSON.stringify({username,password})});
+saveSession(data,username);
+}catch(error){showError(error.message)}
 };
 
-$("logout-button").onclick = async () => {
-  try {
-    await api("/api/auth/logout", { method: "POST" });
-  } catch (error) {
-    console.error("Logout request failed:", error);
-  }
-
-  token = null;
-  currentChat = null;
-  sessionStorage.removeItem("ifym_session");
-  showAuth();
+$("logout-button").onclick=async()=>{
+try{await api("/api/auth/logout",{method:"POST"})}
+catch(error){console.error("Logout request failed:",error)}
+token=null;
+currentChat=null;
+activeUsername="default";
+sessionStorage.removeItem("ifym_session");
+showAuth();
 };
 
-function addMessage(role, content) {
-  const welcome = $("welcome");
-  if (welcome) welcome.remove();
-
-  const message = document.createElement("div");
-  message.className = "message " + role;
-  message.textContent = content;
-
-  $("messages").appendChild(message);
-  $("messages").scrollTop = $("messages").scrollHeight;
+function addMessage(role,content){
+const welcome=$("welcome");
+if(welcome)welcome.remove();
+const message=document.createElement("div");
+message.className="message "+role;
+message.textContent=content;
+$("messages").appendChild(message);
+$("messages").scrollTop=$("messages").scrollHeight;
 }
 
-function showTypingIndicator() {
-  removeTypingIndicator();
-
-  const welcome = $("welcome");
-  if (welcome) welcome.remove();
-
-  const indicator = document.createElement("div");
-  indicator.className = "message assistant typing-indicator";
-  indicator.setAttribute("role", "status");
-  indicator.setAttribute("aria-label", "ISA is thinking");
-
-  for (let i = 0; i < 3; i++) {
-    const dot = document.createElement("span");
-    dot.className = "typing-dot";
-    indicator.appendChild(dot);
-  }
-
-  typingIndicator = indicator;
-  $("messages").appendChild(indicator);
-  $("messages").scrollTop = $("messages").scrollHeight;
+function showTypingIndicator(){
+removeTypingIndicator();
+const welcome=$("welcome");
+if(welcome)welcome.remove();
+const indicator=document.createElement("div");
+indicator.className="message assistant typing-indicator";
+indicator.setAttribute("role","status");
+indicator.setAttribute("aria-label","ISA is thinking");
+for(let i=0;i<3;i++){
+const dot=document.createElement("span");
+dot.className="typing-dot";
+indicator.appendChild(dot);
+}
+typingIndicator=indicator;
+$("messages").appendChild(indicator);
+$("messages").scrollTop=$("messages").scrollHeight;
 }
 
-function removeTypingIndicator() {
-  if (typingIndicator) {
-    typingIndicator.remove();
-    typingIndicator = null;
-  }
+function removeTypingIndicator(){
+if(typingIndicator){
+typingIndicator.remove();
+typingIndicator=null;
+}
 }
 
-function showWelcome() {
-  clearMessages();
-
-  const welcome = document.createElement("div");
-  welcome.className = "welcome";
-  welcome.id = "welcome";
-
-  const heading = document.createElement("h2");
-  heading.textContent = "It's good to have you here.";
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = "Some conversations don't need a reason to begin.";
-
-  welcome.append(heading, paragraph);
-  $("messages").appendChild(welcome);
+function showWelcome(){
+clearMessages();
+const welcome=document.createElement("div");
+welcome.className="welcome";
+welcome.id="welcome";
+const heading=document.createElement("h2");
+heading.textContent="It's good to have you here.";
+const paragraph=document.createElement("p");
+paragraph.textContent="Some conversations don't need a reason to begin.";
+welcome.append(heading,paragraph);
+$("messages").appendChild(welcome);
 }
 
-function clearMessages() {
-  removeTypingIndicator();
-  $("messages").replaceChildren();
+function clearMessages(){
+removeTypingIndicator();
+$("messages").replaceChildren();
 }
 
-async function loadChats() {
-  try {
-    const data = await api("/api/chats");
-    $("chat-list").replaceChildren();
+async function loadChats(){
+try{
+const data=await api("/api/chats");
+$("chat-list").replaceChildren();
+const pins=getPinnedChats();
+const chats=data.chats||[];
+chats.sort((a,b)=>Number(pins.has(b.id))-Number(pins.has(a.id))||Number(b.updated_at)-Number(a.updated_at));
 
-    (data.chats || []).forEach(chat => {
-      const item = document.createElement("div");
-      item.className = "chat-entry";
-      item.textContent = chat.title;
-      item.onclick = () => loadChat(chat.id);
+chats.forEach(chat=>{
+const item=document.createElement("div");
+item.className="chat-entry"+(pins.has(chat.id)?" pinned":"")+(currentChat===chat.id?" active":"");
+item.textContent=(pins.has(chat.id)?"📌 ":"")+chat.title;
 
-      $("chat-list").appendChild(item);
-    });
-  } catch (error) {
-    console.error("Could not load conversations:", error);
-  }
-}
-
-async function loadChat(id) {
-  try {
-    const data = await api("/api/chats/" + encodeURIComponent(id));
-
-    currentChat = id;
-    clearMessages();
-
-    $("chat-title").textContent =
-      data.chat?.title || "Conversation";
-
-    (data.messages || []).forEach(message => {
-      addMessage(
-        message.role === "user" ? "user" : "assistant",
-        message.content
-      );
-    });
-
-    closeSidebar();
-  } catch (error) {
-    alert(error.message);
-  }
-}
-
-$("new-chat").onclick = () => {
-  currentChat = null;
-  $("chat-title").textContent = "New conversation";
-  showWelcome();
-  closeSidebar();
+item.onclick=()=>{
+if(suppressChatClick){suppressChatClick=false;return}
+loadChat(chat.id);
 };
 
-async function sendMessage() {
-  const input = $("message-input");
-  const content = input.value.trim();
+item.onpointerdown=()=>{
+clearTimeout(pressTimer);
+pressTimer=setTimeout(()=>{
+suppressChatClick=true;
+openChatMenu(chat);
+setTimeout(()=>{suppressChatClick=false},1000);
+},2000);
+};
 
-  if (!content || $("send-button").disabled) return;
+item.onpointerup=()=>clearTimeout(pressTimer);
+item.onpointerleave=()=>clearTimeout(pressTimer);
+item.onpointercancel=()=>clearTimeout(pressTimer);
+item.oncontextmenu=event=>event.preventDefault();
 
-  input.value = "";
-  input.style.height = "38px";
-
-  addMessage("user", content);
-  $("send-button").disabled = true;
-
-  // Show the animated dots while waiting for the AI.
-  showTypingIndicator();
-
-  try {
-    const data = await api("/api/chats/message", {
-      method: "POST",
-      body: JSON.stringify({
-        chatId: currentChat,
-        content
-      })
-    });
-
-    currentChat = data.chatId;
-
-    if ($("chat-title").textContent === "New conversation") {
-      $("chat-title").textContent = content.slice(0, 45);
-    }
-
-    // Remove dots before displaying the AI response.
-    removeTypingIndicator();
-    addMessage("assistant", data.reply);
-
-    await loadChats();
-  } catch (error) {
-    removeTypingIndicator();
-    addMessage("assistant", "I couldn't send that message. Please try again.");
-    console.error(error);
-  } finally {
-    removeTypingIndicator();
-    $("send-button").disabled = false;
-  }
+$("chat-list").appendChild(item);
+});
+}catch(error){console.error("Could not load conversations:",error)}
 }
 
-$("send-button").onclick = sendMessage;
+function openChatMenu(chat){
+chatMenuTarget=chat;
+$("chat-menu-title").textContent=chat.title;
+$("pin-chat-option").textContent=getPinnedChats().has(chat.id)?"📌 Unpin":"📌 Pin";
+$("chat-menu").classList.remove("hidden");
+}
 
-$("message-input").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
+function closeChatMenu(){
+$("chat-menu").classList.add("hidden");
+chatMenuTarget=null;
+}
+
+$("chat-menu").onclick=event=>{
+if(event.target.id==="chat-menu")closeChatMenu();
+};
+
+$("cancel-chat-menu").onclick=closeChatMenu;
+
+$("rename-chat-option").onclick=async()=>{
+if(!chatMenuTarget)return;
+const chat=chatMenuTarget;
+closeChatMenu();
+const title=prompt("Enter a new conversation name:",chat.title);
+if(!title||!title.trim())return;
+
+try{
+await api("/api/chats/rename",{
+method:"POST",
+body:JSON.stringify({chatId:chat.id,title:title.trim()})
+});
+if(currentChat===chat.id)$("chat-title").textContent=title.trim().slice(0,60);
+await loadChats();
+}catch(error){alert(error.message)}
+};
+
+$("pin-chat-option").onclick=async()=>{
+if(!chatMenuTarget)return;
+const chat=chatMenuTarget;
+closeChatMenu();
+const pins=getPinnedChats();
+if(pins.has(chat.id))pins.delete(chat.id);
+else pins.add(chat.id);
+savePinnedChats(pins);
+await loadChats();
+};
+
+$("delete-chat-option").onclick=async()=>{
+if(!chatMenuTarget)return;
+const chat=chatMenuTarget;
+closeChatMenu();
+
+if(!confirm("Permanently delete this conversation and all its messages?"))return;
+
+try{
+await api("/api/chats/delete",{
+method:"POST",
+body:JSON.stringify({chatId:chat.id})
 });
 
-$("message-input").addEventListener("input", event => {
-  event.target.style.height = "38px";
-  event.target.style.height =
-    Math.min(event.target.scrollHeight, 150) + "px";
-});
+const pins=getPinnedChats();
+pins.delete(chat.id);
+savePinnedChats(pins);
 
-function closeSidebar() {
-  $("sidebar").classList.remove("open");
-  $("mobile-overlay").classList.remove("show");
+if(currentChat===chat.id){
+currentChat=null;
+$("chat-title").textContent="New conversation";
+showWelcome();
 }
 
-$("menu-button").onclick = () => {
-  $("sidebar").classList.add("open");
-  $("mobile-overlay").classList.add("show");
+await loadChats();
+}catch(error){alert(error.message)}
 };
 
-$("mobile-overlay").onclick = closeSidebar;
+async function loadChat(id){
+try{
+const data=await api("/api/chats/"+encodeURIComponent(id));
+currentChat=id;
+clearMessages();
+$("chat-title").textContent=data.chat?.title||"Conversation";
+(data.messages||[]).forEach(message=>{
+addMessage(message.role==="user"?"user":"assistant",message.content);
+});
+await loadChats();
+closeSidebar();
+}catch(error){alert(error.message)}
+}
 
-$("settings-button").onclick = () => {
-  alert("Settings will be implemented in a later update.");
+$("new-chat").onclick=()=>{
+currentChat=null;
+$("chat-title").textContent="New conversation";
+showWelcome();
+loadChats();
+closeSidebar();
 };
 
-if (token) {
-  api("/api/me")
-    .then(() => showApp())
-    .catch(() => {
-      token = null;
-      sessionStorage.removeItem("ifym_session");
-      showAuth();
-    });
-} else {
-  showAuth();
+async function sendMessage(){
+const input=$("message-input");
+const content=input.value.trim();
+if(!content||$("send-button").disabled)return;
+
+input.value="";
+input.style.height="38px";
+addMessage("user",content);
+$("send-button").disabled=true;
+showTypingIndicator();
+
+try{
+const data=await api("/api/chats/message",{
+method:"POST",
+body:JSON.stringify({chatId:currentChat,content})
+});
+
+currentChat=data.chatId;
+if($("chat-title").textContent==="New conversation"){
+$("chat-title").textContent=content.slice(0,45);
+}
+
+removeTypingIndicator();
+addMessage("assistant",data.reply);
+await loadChats();
+}catch(error){
+removeTypingIndicator();
+addMessage("assistant","I couldn't send that message. Please try again.");
+console.error(error);
+}finally{
+removeTypingIndicator();
+$("send-button").disabled=false;
+}
+}
+
+$("send-button").onclick=sendMessage;
+
+$("message-input").addEventListener("keydown",event=>{
+if(event.key==="Enter"&&!event.shiftKey){
+event.preventDefault();
+sendMessage();
+}
+});
+
+$("message-input").addEventListener("input",event=>{
+event.target.style.height="38px";
+event.target.style.height=Math.min(event.target.scrollHeight,150)+"px";
+});
+
+function closeSidebar(){
+$("sidebar").classList.remove("open");
+$("mobile-overlay").classList.remove("show");
+}
+
+$("menu-button").onclick=()=>{
+$("sidebar").classList.add("open");
+$("mobile-overlay").classList.add("show");
+};
+
+$("mobile-overlay").onclick=closeSidebar;
+
+$("settings-button").onclick=()=>{
+alert("Settings will be implemented in a later update.");
+};
+
+if(token){
+api("/api/me").then(data=>{
+activeUsername=data.username||"default";
+showApp();
+}).catch(()=>{
+token=null;
+sessionStorage.removeItem("ifym_session");
+showAuth();
+});
+}else{
+showAuth();
 }
 </script>
-
 </body>
 </html>
