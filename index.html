@@ -222,7 +222,7 @@ pressTimer=setTimeout(()=>{
 suppressChatClick=true;
 openChatMenu(chat);
 setTimeout(()=>{suppressChatClick=false},1000);
-},2000);
+},500);
 };
 
 item.onpointerup=()=>clearTimeout(pressTimer);
